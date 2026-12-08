@@ -116,6 +116,43 @@
             position: relative;
         }
 
+        /* ПАРТНЬОР БУТОН ВЛЯВО ОТ HOME */
+        .partner-btn {
+            position: absolute;
+            right: 100%;
+            margin-right: 18px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out;
+        }
+
+        .partner-btn:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 6px rgba(255, 255, 0, 0.55));
+        }
+
+        .partner-btn-label {
+            color: #ffff00;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.4px;
+            line-height: 0.85;
+            margin-bottom: 2px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        .partner-logo-img {
+            max-height: 36px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
         /* ВАЖНО БУТОН С МИГАЩА РАМКА */
         .important-btn {
             position: absolute;
@@ -1294,7 +1331,6 @@
             font-weight: 600;
         }
 
-
         /* Малко Twitch мониторче в центъра на CS1.6 картите */
         .mini-stream-monitor {
             display: flex;
@@ -1552,6 +1588,13 @@
                 margin: 5px 0;
             }
 
+            .partner-btn {
+                position: static;
+                margin-right: 0;
+                margin-bottom: 6px;
+                width: 100%;
+            }
+
             .important-btn {
                 position: static;
                 margin-right: 0;
@@ -1659,6 +1702,11 @@
 
         <nav class="nav-menu-container">
             <div class="social-links">
+
+                <a href="https://cs-bg.info/" target="_blank" rel="noopener noreferrer" class="partner-btn" title="Посети нашите партньори - CS-BG.info">
+                    <span class="partner-btn-label">посети нашите партньори</span>
+                    <img src="logo-2026-3-main.png" alt="CS-BG Partner Logo" class="partner-logo-img">
+                </a>
 
                 <a href="#home" onclick="switchView('home'); return false;" class="social-link-item" title="Начало">
                     <img src="home_icon.png" alt="Home" class="icon-home">
@@ -2240,7 +2288,7 @@
                             <span class="status-label">Статус</span>
                             <span class="status-dot green"></span>
                             <span class="status-tooltip">
-                                Сървъра е активен, възможните причини за да не работи е временна подръжка.
+                                Сървъра е активен, възможните причини за да не работи е временна поддръжка.
                             </span>
                         </span>
 
@@ -2287,7 +2335,7 @@
                             <span class="status-label">Статус</span>
                             <span class="status-dot green"></span>
                             <span class="status-tooltip">
-                                Сървъра е активен, възможните причини за да не работи е временна подръжка.
+                                Сървъра е активен, възможните причини за да не работи е временна поддръжка.
                             </span>
                         </span>
 
@@ -2335,7 +2383,7 @@
                             <span class="status-dot green"></span>
 
                             <span class="status-tooltip">
-                                Сървъра е активен, възможните причини за да не работи е временна подръжка.
+                                Сървъра е активен, възможните причини за да не работи е временна поддръжка.
                             </span>
                         </span>
 
