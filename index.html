@@ -2471,6 +2471,75 @@
             }
         }
 
+        /* TOP 10 server tabs */
+        .top10-tabs {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 9px;
+            width: 100%;
+            margin: 0 auto 18px;
+        }
+
+        .top10-tab {
+            min-width: 105px;
+            padding: 11px 20px;
+            border: 1px solid #ffee00;
+            border-radius: 5px;
+            background: #171717;
+            color: #ffee00;
+            font: inherit;
+            font-weight: 800;
+            letter-spacing: .4px;
+            cursor: pointer;
+            transition: background .18s ease, color .18s ease, transform .18s ease;
+        }
+
+        .top10-tab:hover {
+            background: #302d00;
+            transform: translateY(-1px);
+        }
+
+        .top10-tab.active {
+            background: #ffee00;
+            color: #111;
+            box-shadow: 0 0 10px rgba(255,238,0,.2);
+        }
+
+        .top10-container {
+            display: block;
+            width: 100%;
+        }
+
+        .top10-card {
+            display: none;
+            width: 100%;
+        }
+
+        .top10-card.active {
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .top10-tabs {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 7px;
+                margin-bottom: 12px;
+            }
+
+            .top10-tab {
+                min-width: 0;
+                padding: 10px 8px;
+                font-size: 12px;
+            }
+
+            .top10-tab:last-child {
+                grid-column: 1 / -1;
+            }
+        }
+
         /* DESKTOP FIX: keep the partner button beside HOME, not outside the nav */
         @media (min-width: 769px) {
             .social-links {
@@ -3295,10 +3364,22 @@
                 COUNTER-STRIKE 1.6 TOP 10 РАНГЛИСТА
             </h2>
 
+            <div class="top10-tabs" role="tablist" aria-label="Избор на CS1.6 сървър">
+                <button type="button" class="top10-tab active" role="tab"
+                        aria-selected="true" data-top10-tab="cs_fy"
+                        onclick="switchTop10Tab('cs_fy')">FY</button>
+                <button type="button" class="top10-tab" role="tab"
+                        aria-selected="false" data-top10-tab="cs_de"
+                        onclick="switchTop10Tab('cs_de')">DE</button>
+                <button type="button" class="top10-tab" role="tab"
+                        aria-selected="false" data-top10-tab="cs_modern"
+                        onclick="switchTop10Tab('cs_modern')">DE MODERN</button>
+            </div>
+
             <div class="top10-container">
 
                 <!-- CS_FY -->
-                <div class="top10-card">
+                <div class="top10-card active" data-top10-panel="cs_fy">
 
                     <h3>
                         FY SERVER TOP 10
@@ -3331,7 +3412,7 @@
                 </div>
 
                 <!-- CS_DE -->
-                <div class="top10-card">
+                <div class="top10-card" data-top10-panel="cs_de">
 
                     <h3>
                         DE SERVER TOP 10
@@ -3364,7 +3445,7 @@
                 </div>
 
                 <!-- CS_MODERN -->
-                <div class="top10-card">
+                <div class="top10-card" data-top10-panel="cs_modern">
 
                     <h3>
                         DE MODERN TOP 10
@@ -3485,7 +3566,24 @@
         }
 
 
+        function switchTop10Tab(serverKey) {
+            const validKeys = ['cs_fy', 'cs_de', 'cs_modern'];
+            if (!validKeys.includes(serverKey)) return;
+
+            document.querySelectorAll('[data-top10-panel]').forEach(panel => {
+                panel.classList.toggle('active', panel.dataset.top10Panel === serverKey);
+            });
+
+            document.querySelectorAll('[data-top10-tab]').forEach(tab => {
+                const isActive = tab.dataset.top10Tab === serverKey;
+                tab.classList.toggle('active', isActive);
+                tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+        }
+
+
         function openTop10Modal() {
+            switchTop10Tab('cs_fy');
 
             document.getElementById(
                 'top10Modal'
