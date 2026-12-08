@@ -4246,11 +4246,15 @@ document.addEventListener('DOMContentLoaded', function () {
         const flake = document.createElement('span');
         flake.className = 'banner-flake';
 
-        const size = (Math.random() * 3.5 + 2.5).toFixed(1);     // 2.5px - 6px (по-видими)
+        // Фиксиран бял цвят срещу Dark Reader
+        flake.style.setProperty('background-color', '#ffffff', 'important');
+        flake.style.setProperty('background', '#ffffff', 'important');
+
+        const size = (Math.random() * 3.5 + 2.5).toFixed(1);
         const left = (Math.random() * 100).toFixed(2);
-        const duration = (Math.random() * 10 + 2).toFixed(2); // 11s - 20s (бавно)
+        const duration = (Math.random() * 10 + 2).toFixed(2);
         const delay = (Math.random() * -20).toFixed(2);
-        const opacity = (Math.random() * 0.35 + 0.55).toFixed(2); // 0.55 - 0.90 (по-плътни)
+        const opacity = (Math.random() * 0.35 + 0.55).toFixed(2);
         const sway = ((Math.random() - 0.5) * 18).toFixed(1) + 'px';
 
         flake.style.width = `${size}px`;
