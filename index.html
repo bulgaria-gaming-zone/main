@@ -103,11 +103,19 @@
 .banner-flake {
     position: absolute;
     top: -10px;
-    border-radius: 50%;
-    background: #ffffff;
-    background-color: #ffffff;
-    box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
-    pointer-events: none;
+    border-radius: 80%;
+
+    /* Защита от Dark Reader */
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #ffffff !important;
+    filter: none !important;
+
+    box-shadow:
+        0 0 4px rgba(255, 255, 255, 0.95),
+        0 0 7px rgba(255, 255, 255, 0.45),
+        0 0 2px rgba(0, 0, 0, 0.35);
+
     will-change: transform;
     animation: slow-banner-snow linear infinite;
 }
@@ -1730,7 +1738,7 @@
         <a href="#home" onclick="switchView('home'); return false;" class="header-link">
             <img src="header_banner.png" alt="GAMING BULGARIA ZONE Header" class="header-banner">
         </a>
-        <div class="banner-snow" aria-hidden="true" data-darkreader-ignore></div>
+        <div class="banner-snow" aria-hidden="true"></div>
     </header>
 </div>
 
