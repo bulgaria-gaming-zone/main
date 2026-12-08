@@ -418,7 +418,7 @@
             background: #ffffff;
         }
 
-        /* ТОП 3 НА ПОЛОВИН ШИРОЧИНА */
+        /* TOP 3: ТРИ СЪРВЪРА В ЕДИН РЕД */
         .top3-wrapper {
             flex: 1;
             min-width: 0;
@@ -447,30 +447,36 @@
         .top3-servers-container {
             display: flex;
             flex: 1;
-            gap: 5px;
+            min-height: 0;
+            gap: 4px;
             padding: 4px;
             background: #080808;
         }
 
         .top3-server-card {
-            flex: 1;
+            flex: 1 1 0;
+            min-width: 0;
             background: #111419;
             border: 1px solid #242830;
             border-radius: 4px;
-            padding: 3px 4px;
+            padding: 5px 3px 4px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
+            overflow: hidden;
         }
 
         .top3-server-title {
-            font-size: 10px;
+            width: 100%;
+            font-size: 9px;
             font-weight: bold;
             color: #ffee00;
-            letter-spacing: 1px;
+            letter-spacing: 0.3px;
             text-transform: uppercase;
-            line-height: 1;
+            line-height: 1.15;
+            text-align: center;
+            white-space: nowrap;
         }
 
         .server-live-status-box {
@@ -540,48 +546,66 @@
         .top3-players-list {
             display: flex;
             width: 100%;
+            flex: 1;
+            align-items: center;
             justify-content: space-around;
-            align-items: flex-end;
+            gap: 2px;
+            padding: 4px 2px 2px;
         }
 
         .top3-player {
             display: flex;
             flex-direction: column;
             align-items: center;
-            flex: 1;
+            justify-content: flex-end;
+            flex: 1 1 0;
             min-width: 0;
+            height: 100%;
+            gap: 5px;
         }
 
+        /* Подредба: сребро вляво, голяма златна звезда в средата, бронз вдясно */
+        .top3-player:has(.top3-star.silver) { order: 1; }
+        .top3-player:has(.top3-star.gold) { order: 2; }
+        .top3-player:has(.top3-star.bronze) { order: 3; }
+
         .top3-star {
-            font-size: 14px;
+            display: block;
+            font-size: 39px;
             line-height: 1;
+            flex-shrink: 0;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.7));
         }
 
         .top3-star.gold {
             color: #FFD700;
-            text-shadow: 0 0 5px rgba(255,215,0,0.5);
+            font-size: 53px;
+            text-shadow: 0 0 9px rgba(255,215,0,0.8);
+            filter: drop-shadow(0 0 8px rgba(255,215,0,0.55));
         }
 
         .top3-star.silver {
-            color: #C9CDD2;
-            text-shadow: 0 0 5px rgba(220,225,230,0.4);
+            color: #D8DDE5;
+            text-shadow: 0 0 7px rgba(220,225,230,0.55);
         }
 
         .top3-star.bronze {
-            color: #CD7F32;
-            text-shadow: 0 0 5px rgba(205,127,50,0.4);
+            color: #D88943;
+            text-shadow: 0 0 7px rgba(205,127,50,0.55);
         }
 
         .top3-player-name {
-            font-size: 9px;
+            font-size: 10px;
             color: #ffffff;
-            font-weight: 600;
+            font-weight: 800;
             width: 100%;
             text-align: center;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            padding: 0 2px;
+            padding: 2px 1px;
+            line-height: 1.2;
+            text-shadow: 0 1px 3px #000;
         }
 
         /* ОСНОВНО СЪДЪРЖАНИЕ */
@@ -1030,14 +1054,12 @@
             opacity: 1;
         }
 
-        /* ТОП 10 СТИЛОВЕ В МОДАЛНИЯ ПРОЗОРЕЦ */
+        /* ТОП 10 СТИЛОВЕ В МОДАЛНИЯ ПРОЗОРЕЦ — ЕДИН ПОД ДРУГ */
         .top10-container {
             display: flex;
-            flex-direction: row;
-            flex-wrap: nowrap;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 20px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 18px;
             width: 100%;
         }
 
@@ -1046,8 +1068,7 @@
             border: 1px solid #ffff00;
             border-radius: 8px;
             padding: 15px;
-            flex: 1;
-            min-width: 0;
+            width: 100%;
             box-shadow: 0 0 15px rgba(255, 255, 0, 0.2);
         }
 
@@ -1130,7 +1151,7 @@
         }
 
         .top10-modal-content {
-            max-width: 1100px;
+            max-width: 1000px;
         }
 
         .close-modal {
@@ -1699,81 +1720,66 @@
             <div class="top3-wrapper">
 
                 <div class="top3-header">
-                    <span>CS 1.6 СТРИЙМОВЕ И TOP 3</span>
+                    <span>CS 1.6 СЪРВЪРИ | TOP 3</span>
                 </div>
 
                 <div class="top3-servers-container">
 
                     <!-- CS_FY -->
                     <div class="top3-server-card">
-
-                        <div class="top3-server-title">
-                            CS1.6 | 4 vs 4 FY STREAM
-                        </div>
-                        <a class="mini-stream-monitor stream-monitor-button" href="https://www.twitch.tv/bggz_cs1" target="_blank" rel="noopener noreferrer" data-channel="bggz_cs1" data-server="cs_fy" aria-label="Отвори Twitch стрийма за CS_FY" title="Виж стрийма">
-                            <span class="monitor-screen" id="monitor-screen-cs_fy">
-                                <img class="monitor-preview" id="monitor-preview-cs_fy" src="https://static-cdn.jtvnw.net/previews-ttv/live_user_bggz_cs1-320x180.jpg" alt="" onload="setMonitorState('cs_fy', true)" onerror="setMonitorState('cs_fy', false)">
-                                <span class="monitor-state monitor-state-live" id="monitor-state-cs_fy"></span>
-                            </span>
-                            <span class="monitor-stand"></span>
-                        </a>
-
-
+                        <div class="top3-server-title">CS1.6 | FY 4 vs 4</div>
                         <div class="top3-players-list">
-
-                            <div class="top3-player">
-                                <span class="top3-star gold">★</span>
-                                <span class="top3-player-name" id="fy-1">—</span>
-                            </div>
-
                             <div class="top3-player">
                                 <span class="top3-star silver">★</span>
                                 <span class="top3-player-name" id="fy-2">—</span>
                             </div>
-
+                            <div class="top3-player">
+                                <span class="top3-star gold">★</span>
+                                <span class="top3-player-name" id="fy-1">—</span>
+                            </div>
                             <div class="top3-player">
                                 <span class="top3-star bronze">★</span>
                                 <span class="top3-player-name" id="fy-3">—</span>
                             </div>
-
                         </div>
-
                     </div>
 
                     <!-- CS_DE -->
                     <div class="top3-server-card">
-
-                        <div class="top3-server-title">
-                            CS1.6 | 8 vs 8 DE STREAM
-                        </div>
-                        <a class="mini-stream-monitor stream-monitor-button" href="https://www.twitch.tv/bggz_" target="_blank" rel="noopener noreferrer" data-channel="bggz_" data-server="cs_de" aria-label="Отвори Twitch стрийма за CS_DE" title="Виж стрийма">
-                            <span class="monitor-screen" id="monitor-screen-cs_de">
-                                <img class="monitor-preview" id="monitor-preview-cs_de" src="https://static-cdn.jtvnw.net/previews-ttv/live_user_bggz_-320x180.jpg" alt="" onload="setMonitorState('cs_de', true)" onerror="setMonitorState('cs_de', false)">
-                                <span class="monitor-state monitor-state-live" id="monitor-state-cs_de"></span>
-                            </span>
-                            <span class="monitor-stand"></span>
-                        </a>
-
-
+                        <div class="top3-server-title">CS1.6 | DE 8 vs 8</div>
                         <div class="top3-players-list">
-
-                            <div class="top3-player">
-                                <span class="top3-star gold">★</span>
-                                <span class="top3-player-name" id="de-1">—</span>
-                            </div>
-
                             <div class="top3-player">
                                 <span class="top3-star silver">★</span>
                                 <span class="top3-player-name" id="de-2">—</span>
                             </div>
-
+                            <div class="top3-player">
+                                <span class="top3-star gold">★</span>
+                                <span class="top3-player-name" id="de-1">—</span>
+                            </div>
                             <div class="top3-player">
                                 <span class="top3-star bronze">★</span>
                                 <span class="top3-player-name" id="de-3">—</span>
                             </div>
-
                         </div>
+                    </div>
 
+                    <!-- CS_MODERN -->
+                    <div class="top3-server-card">
+                        <div class="top3-server-title">CS1.6 | DE MODERN 5 vs 5</div>
+                        <div class="top3-players-list">
+                            <div class="top3-player">
+                                <span class="top3-star silver">★</span>
+                                <span class="top3-player-name" id="modern-2">—</span>
+                            </div>
+                            <div class="top3-player">
+                                <span class="top3-star gold">★</span>
+                                <span class="top3-player-name" id="modern-1">—</span>
+                            </div>
+                            <div class="top3-player">
+                                <span class="top3-star bronze">★</span>
+                                <span class="top3-player-name" id="modern-3">—</span>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
@@ -1810,8 +1816,6 @@
                     <div class="download-box-text server-list-container">
 
                         <div>
-                            
-
                             <span class="status-dot-container" title="Статус на сървъра">
                                 <span class="status-label">Статус</span>
                                 <span class="status-dot green"></span>
@@ -1836,8 +1840,6 @@
                         </div>
 
                         <div>
-                            
-
                             <span class="status-dot-container" title="Статус на сървъра">
                                 <span class="status-label">Статус</span>
                                 <span class="status-dot green"></span>
@@ -1866,7 +1868,7 @@
                                 <span class="status-label">Статус</span>
                                 <span class="status-dot green"></span>
                                 <span class="status-tooltip">
-                                    Сървъра е активен, възможните причини за да не работи е временна подръжка.
+                                    Сървъра е активен, възможните причини за да не работи е временна поддръжка.
                                 </span>
                             </span>
 
@@ -1879,6 +1881,13 @@
                                     Кликни тук за да копираш адреса и после го постави в конзолата на играта, приятна игра!
                                 </span>
                             </span>
+                            <div class="server-live-status-box server-live-status-inline" id="status-box-cs_modern">
+                                <div class="status-row">
+                                    <span class="status-badge status-offline" id="status-badge-cs_modern">OFFLINE</span>
+                                    <span class="map-name" id="map-cs_modern">—</span>
+                                    <span class="players-count"><span id="players-cs_modern">0</span>/<span id="maxplayers-cs_modern">0</span> играчи</span>
+                                </div>
+                            </div>
                         </div>
 
                         <div>
@@ -1886,7 +1895,7 @@
                                 <span class="status-label">Статус</span>
                                 <span class="status-dot green"></span>
                                 <span class="status-tooltip">
-                                    Сървъра е активен, възможните причини за да не работи е временна подръжка.
+                                    Сървъра е активен, възможните причини за да не работи е временна поддръжка.
                                 </span>
                             </span>
 
@@ -1906,11 +1915,9 @@
                                 <span class="status-label">Статус</span>
                                 <span class="status-dot green"></span>
                                 <span class="status-tooltip">
-                                    Сървъра е активен, възможните причини за да не работи е временна подръжка.
+                                    Сървъра е активен, възможните причини за да не работи е временна поддръжка.
                                 </span>
                             </span>
-
-                            
 
                             WANTED Server:
 
@@ -1959,7 +1966,7 @@
                                 <span class="status-label">Статус</span>
                                 <span class="status-dot green"></span>
                                 <span class="status-tooltip">
-                                    Сървъра е активен, възможните причини за да не работи е временна подръжка.
+                                    Сървъра е активен, възможните причини за да не работи е временна поддръжка.
                                 </span>
                             </span>
 
@@ -2031,7 +2038,7 @@
                                 <span class="status-label">Статус</span>
                                 <span class="status-dot green"></span>
                                 <span class="status-tooltip">
-                                    Сървъра е активен, възможните причини за да не работи е временна подръжка.
+                                    Сървъра е активен, възможните причини за да не работи е временна поддръжка.
                                 </span>
                             </span>
 
@@ -2488,6 +2495,39 @@
 
                 </div>
 
+                <!-- CS_MODERN -->
+                <div class="top10-card">
+
+                    <h3>
+                        DE MODERN TOP 10
+                    </h3>
+
+                    <table class="top10-table">
+
+                        <thead>
+                            <tr>
+                                <th class="top10-rank">#</th>
+                                <th>Рейтинг</th>
+                                <th style="text-align: left;">Ник</th>
+                                <th>Kills</th>
+                                <th>Deaths</th>
+                                <th>HS</th>
+                                <th>DMG</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="top10-tbody-cs_modern">
+                            <tr>
+                                <td colspan="7">
+                                    Зареждане...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
             </div>
         </div>
     </div>
@@ -2674,11 +2714,9 @@
 
 
         const CS_SERVERS = {
-
             cs_fy: 'cs_fy_server',
-
-            cs_de: 'cs_de_server'
-
+            cs_de: 'cs_de_server',
+            cs_modern: 'cs_modern_server'
         };
 
 
@@ -3634,29 +3672,10 @@
                     }
 
 
-                    /*
-                     * Firebase може да върне:
-                     * - масив
-                     * - обект
-                     */
-
                     const players =
                         Array.isArray(data)
                             ? data
                             : Object.values(data);
-
-
-                    /*
-                     * ВАЖНО:
-                     *
-                     * НЯМА ИЗЧИСЛЯВАНЕ НА РЕЙТИНГ ТУК.
-                     *
-                     * Tracker -> rankstat.txt
-                     * Python -> Firebase
-                     * Firebase -> този код
-                     *
-                     * player.rating10 е готовият рейтинг.
-                     */
 
 
                     /* TOP 3 */
@@ -3720,27 +3739,11 @@
                                         );
 
 
-                                    /*
-                                     * ГОТОВ РЕЙТИНГ ОТ FIREBASE
-                                     *
-                                     * rating10:
-                                     * 0   = 0.0
-                                     * 500 = 50.0
-                                     * 700 = 70.0
-                                     * 900 = 90.0
-                                     * 999 = 99.9
-                                     */
-
                                     const rating10 =
                                         Number(
                                             player.rating10 ?? 0
                                         );
 
-
-                                    /*
-                                     * Защита от грешни стойности.
-                                     * Тук НЕ се изчислява рейтинг.
-                                     */
 
                                     const safeRating10 =
                                         Math.max(
@@ -3845,6 +3848,13 @@
             "cs_de",
             "de",
             "top10-tbody-cs_de"
+        );
+
+
+        loadStats(
+            "cs_modern",
+            "modern",
+            "top10-tbody-cs_modern"
         );
 
     </script>
