@@ -55,40 +55,71 @@
             border-image: linear-gradient(to right, rgba(255, 255, 0, 0), rgba(255, 255, 0, 0.85) 20%, rgba(255, 255, 0, 1) 50%, rgba(255, 255, 0, 0.85) 80%, rgba(255, 255, 0, 0)) 1;
         }
 
-        .header-container {
-            width: 100%;
-            max-width: 1100px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding-top: 0;
-        }
+.header-container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 0;
+    overflow: hidden;
+}
 
-        .header-link {
-            display: block;
-            width: 100%;
-            max-width: 1100px;
-            cursor: pointer;
-            overflow: hidden;
-            text-align: center;
-        }
+.header-link {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    cursor: pointer;
+    overflow: hidden;
+    text-align: center;
+}
 
-        .header-banner {
-            width: 100%;
-            max-height: 150px;
-            height: auto;
-            display: block;
-            margin: 0 auto;
-            object-fit: contain;
-            transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out;
-        }
+.header-banner {
+    width: 100%;
+    max-height: 150px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+    transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out;
+}
 
-        .header-link:hover .header-banner {
-            transform: scale(1.01);
-            filter: brightness(1.05);
-        }
+.header-link:hover .header-banner {
+    transform: scale(1.01);
+    filter: brightness(1.05);
+}
 
-        .nav-menu-container {
+.banner-snow {
+    position: absolute;
+    inset: 0;
+    max-height: 150px;
+    margin: 0 auto;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.banner-flake {
+    position: absolute;
+    top: -10px;
+    border-radius: 80%;
+    background: #ffffff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.85), 0 0 2px rgba(0, 0, 0, 0.35);
+    will-change: transform;
+    animation: slow-banner-snow linear infinite;
+}
+@keyframes slow-banner-snow {
+    0% {
+        transform: translate3d(0, -8px, 0);
+    }
+    50% {
+        transform: translate3d(var(--sway, 8px), 75px, 0);
+    }
+    100% {
+        transform: translate3d(calc(var(--sway, 8px) * -0.5), 160px, 0);
+    }
+}        .nav-menu-container {
             width: 100%;
             max-width: 1100px;
             display: flex;
@@ -120,7 +151,7 @@
         .partner-btn {
             position: absolute;
             right: 100%;
-            margin-right: 18px;
+            margin-right: 16px;
             display: inline-flex;
             flex-direction: column;
             align-items: center;
@@ -132,22 +163,22 @@
         }
 
         .partner-btn:hover {
-            transform: scale(1.05);
-            filter: drop-shadow(0 0 6px rgba(255, 255, 0, 0.55));
+            transform: scale(1.07);
+            filter: drop-shadow(0 0 4px rgba(255, 255, 0, 0.55));
         }
 
         .partner-btn-label {
             color: #ffff00;
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 400;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.8px;
             line-height: 0.85;
-            margin-bottom: 2px;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+            margin-bottom: 4px;
+            text-shadow: 0 3px 3px rgba(0, 0, 0, 0.9);
         }
 
         .partner-logo-img {
-            max-height: 36px;
+            max-height: 34px;
             width: auto;
             display: block;
             object-fit: contain;
@@ -1693,12 +1724,13 @@
 <body>
 
     <div class="header-wrapper">
-
-        <header class="header-container">
-            <a href="#home" onclick="switchView('home'); return false;" class="header-link">
-                <img src="header_banner.png" alt="GAMING BULGARIA ZONE Header" class="header-banner">
-            </a>
-        </header>
+    <header class="header-container">
+        <a href="#home" onclick="switchView('home'); return false;" class="header-link">
+            <img src="header_banner.png" alt="GAMING BULGARIA ZONE Header" class="header-banner">
+        </a>
+        <div class="banner-snow" aria-hidden="true"></div>
+    </header>
+</div>
 
         <nav class="nav-menu-container">
             <div class="social-links">
@@ -4194,5 +4226,36 @@
     <footer>
         &copy; 2026 BULGARIA-GaminG-Zone|&trade;
     </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const snowBox = document.querySelector('.header-container .banner-snow');
+    if (!snowBox) return;
+
+    const flakesCount = 34;
+
+    for (let i = 0; i < flakesCount; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'banner-flake';
+
+        const size = (Math.random() * 3.5 + 2.5).toFixed(1);     // 2.5px - 6px (по-видими)
+        const left = (Math.random() * 100).toFixed(2);
+        const duration = (Math.random() * 10 + 2).toFixed(2); // 11s - 20s (бавно)
+        const delay = (Math.random() * -20).toFixed(2);
+        const opacity = (Math.random() * 0.35 + 0.55).toFixed(2); // 0.55 - 0.90 (по-плътни)
+        const sway = ((Math.random() - 0.5) * 18).toFixed(1) + 'px';
+
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${left}%`;
+        flake.style.opacity = opacity;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${delay}s`;
+        flake.style.setProperty('--sway', sway);
+
+        snowBox.appendChild(flake);
+    }
+});
+</script>
 </body>
 </html>
